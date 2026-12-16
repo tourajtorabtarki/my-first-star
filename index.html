@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اولین ستارهٔ من — My First Star</title>
+<style>
+  :root{--bg:#0d1020;--card:#1a1f3d;--ink:#f2f3ff;--mut:#aab0d8;--acc:#ffd84d;--acc2:#6ea8ff;--ok:#4ade80;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.8}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:2rem;margin:.2em 0;color:var(--acc)}
+  h2{color:var(--acc2);margin-top:1.6em}
+  .sub{color:var(--mut)}
+  .card{background:var(--card);border:1px solid #2c3468;border-radius:16px;padding:18px;margin:14px 0}
+  label{display:block;margin-top:14px;font-weight:600}
+  input[type=text],textarea,select{width:100%;background:#11142b;color:var(--ink);border:1px solid #39427e;border-radius:10px;padding:10px;font:inherit;margin-top:4px}
+  textarea{min-height:56px;resize:vertical}
+  button{background:var(--acc);color:#201a05;border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer;margin:8px 4px 0}
+  button.ghost{background:#262d5c;color:var(--ink)}
+  button:hover{filter:brightness(1.1)}
+  .langbar{display:flex;gap:8px;justify-content:flex-end}
+  .langbar button{background:#262d5c;color:var(--ink);padding:6px 14px}
+  .langbar button.on{background:var(--acc);color:#201a05}
+  .ex{display:flex;gap:12px;align-items:flex-start}
+  .ex .icon{font-size:1.8rem}
+  .ex h3{margin:.1em 0}
+  .mut{color:var(--mut)}
+  pre.out{background:#11142b;border:1px solid #39427e;border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;font:inherit;margin:8px 0}
+  ul.check{list-style:none;padding:0}
+  ul.check li{padding:6px 0;border-bottom:1px dashed #333b75}
+  ul.check label{font-weight:400;margin:0;cursor:pointer}
+  .msg{margin-top:10px;font-weight:700}
+  .ok{color:var(--ok)} .bad{color:var(--bad)}
+  .safety{border-color:#7a4a12;background:#2a1e0d}
+  footer{color:var(--mut);text-align:center;margin-top:40px}
+  a{color:var(--acc2)}
+</style>
+</head>
+<body>
+<main>
+  <div class="langbar">
+    <button id="langFa" type="button">فارسی</button>
+    <button id="langEn" type="button">English</button>
+  </div>
+  <h1 id="appTitle"></h1>
+  <div class="sub" id="appSubtitle"></div>
+  <p id="tagline"></p>
+  <p class="mut" id="honest"></p>
+
+  <h2 id="examplesTitle"></h2>
+  <p class="mut" id="examplesNote"></p>
+  <div id="examples"></div>
+
+  <h2 id="formTitle"></h2>
+  <div class="card">
+    <label id="lName"></label><input type="text" id="fName">
+    <label id="lTagline"></label><textarea id="fTagline"></textarea>
+    <label id="lAudience"></label><input type="text" id="fAudience">
+    <label id="lProblem"></label><textarea id="fProblem"></textarea>
+    <label id="lDemo"></label><input type="text" id="fDemo">
+    <label id="lRepo"></label><input type="text" id="fRepo">
+    <label id="lTopics"></label><input type="text" id="fTopics">
+    <label id="lLicense"></label>
+    <select id="fLicense">
+      <option>MIT</option><option>Apache-2.0</option><option>GPL-3.0</option>
+      <option>BSD-3-Clause</option><option value="">—</option>
+    </select>
+    <label id="lRun"></label><textarea id="fRun"></textarea>
+    <label id="lLimits"></label><textarea id="fLimits"></textarea>
+    <div>
+      <button id="makeBtn" type="button"></button>
+      <button id="exportBtn" class="ghost" type="button"></button>
+      <button id="importBtn" class="ghost" type="button"></button>
+      <input type="file" id="projectFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="msg" id="formMsg"></div>
+  </div>
+
+  <div id="result" hidden>
+    <h2 id="outTitle"></h2>
+    <div class="card">
+      <h3 id="titlesTitle" style="margin-top:0"></h3>
+      <pre class="out" id="outTitles"></pre>
+      <h3 id="aboutTitle"></h3>
+      <pre class="out" id="outAbout"></pre>
+      <button class="ghost" data-copy="outAbout" type="button"></button>
+      <h3 id="topicsTitle"></h3>
+      <pre class="out" id="outTopics"></pre>
+      <button class="ghost" data-copy="outTopics" type="button"></button>
+    </div>
+    <div class="card">
+      <h3 id="readmeTitle" style="margin-top:0"></h3>
+      <pre class="out" id="outReadme"></pre>
+      <button class="ghost" data-copy="outReadme" type="button"></button>
+      <button id="dlReadme" type="button"></button>
+    </div>
+    <div class="card">
+      <h3 id="shareTitle" style="margin-top:0"></h3>
+      <h4 id="shareShort"></h4>
+      <pre class="out" id="outShareShort"></pre>
+      <button class="ghost" data-copy="outShareShort" type="button"></button>
+      <h4 id="shareFriend"></h4>
+      <pre class="out" id="outShareFriend"></pre>
+      <button class="ghost" data-copy="outShareFriend" type="button"></button>
+      <h4 id="shareCommunity"></h4>
+      <pre class="out" id="outShareCommunity"></pre>
+      <button class="ghost" data-copy="outShareCommunity" type="button"></button>
+      <div>
+        <button id="dlKit" type="button"></button>
+      </div>
+      <div class="msg" id="shareMsg"></div>
+    </div>
+  </div>
+
+  <h2 id="checkTitle"></h2>
+  <p class="mut" id="checkNote"></p>
+  <div class="card">
+    <ul class="check" id="checklist"></ul>
+    <div class="msg" id="checkMsg"></div>
+  </div>
+
+  <div class="card safety">
+    <h3 style="margin-top:0">⚠️</h3>
+    <p id="safetySpam"></p>
+    <p id="safetySecrets"></p>
+  </div>
+
+  <div class="card">
+    <h3 id="privacyTitle" style="margin-top:0"></h3>
+    <p id="privacy"></p>
+  </div>
+
+  <div class="card">
+    <h3 id="langTitle" style="margin-top:0"></h3>
+    <p id="langNote"></p>
+    <p class="mut" id="safetyReviewNote"></p>
+    <div>
+      <button id="dlFa" class="ghost" type="button"></button>
+      <button id="dlEn" class="ghost" type="button"></button>
+      <button id="dlTemplate" class="ghost" type="button"></button>
+      <button id="packExport" class="ghost" type="button"></button>
+      <button id="packImportBtn" class="ghost" type="button"></button>
+      <input type="file" id="packFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="msg" id="packMsg"></div>
+  </div>
+
+  <footer id="footer"></footer>
+</main>
+<script src="locales/packs.js"></script>
+<script src="locales/pack-tools.js"></script>
+<script src="generator.js"></script>
+<script>
+(function () {
+  'use strict';
+  var PACKS = window.TINA_PACKS, T = window.TINA_PACK_TOOLS, G = window.TINA_STAR_GENERATOR;
+  var pack = PACKS.fa, current = null;
+  var checks = [false, false, false, false, false, false, false, false];
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return T.escapeHtml(s == null ? '' : s); }
+  function download(name, blob) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  function downloadJson(name, obj) {
+    download(name, new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' }));
+  }
+  function downloadText(name, text) {
+    download(name, new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+  }
+  function readForm() {
+    return {
+      name: $('fName').value.trim(), tagline: $('fTagline').value.trim(),
+      audience: $('fAudience').value.trim(), problem: $('fProblem').value.trim(),
+      demo: $('fDemo').value.trim(), repo: $('fRepo').value.trim(),
+      topics: $('fTopics').value.trim(), license: $('fLicense').value,
+      run: $('fRun').value.trim(), limits: $('fLimits').value.trim()
+    };
+  }
+  function fillForm(p) {
+    $('fName').value = p.name || ''; $('fTagline').value = p.tagline || '';
+    $('fAudience').value = p.audience || ''; $('fProblem').value = p.problem || '';
+    $('fDemo').value = p.demo || ''; $('fRepo').value = p.repo || '';
+    $('fTopics').value = Array.isArray(p.topics) ? p.topics.join(', ') : (p.topics || '');
+    $('fLicense').value = p.license || 'MIT';
+    $('fRun').value = p.run || ''; $('fLimits').value = p.limits || '';
+  }
+  function renderResult(p) {
+    current = p;
+    var ui = pack.ui;
+    $('result').hidden = false;
+    $('outTitles').textContent = G.titleIdeas(p, ui).join('\n');
+    $('outAbout').textContent = G.aboutText(p, ui);
+    $('outTopics').textContent = G.normalizeTopics(p.topics).join(', ');
+    $('outReadme').textContent = G.readmeMarkdown(p, ui);
+    var share = G.shareTexts(p, ui);
+    $('outShareShort').textContent = share.short;
+    $('outShareFriend').textContent = share.friend;
+    $('outShareCommunity').textContent = share.community;
+    $('shareMsg').textContent = '';
+    $('result').scrollIntoView({ behavior: 'smooth' });
+  }
+  function renderChecklist() {
+    var ui = pack.ui;
+    $('checklist').innerHTML = checks.map(function (done, i) {
+      return '<li><label><input type="checkbox" data-check="' + i + '"' +
+        (done ? ' checked' : '') + '> ' + esc(ui['check' + (i + 1)]) + '</label></li>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-check]'), function (box) {
+      box.addEventListener('change', function () {
+        checks[Number(box.getAttribute('data-check'))] = box.checked;
+        renderCheckMsg();
+      });
+    });
+    renderCheckMsg();
+  }
+  function renderCheckMsg() {
+    var n = checks.filter(Boolean).length;
+    var ui = pack.ui;
+    $('checkMsg').textContent = n === checks.length ? ui.checkAll
+      : G.fill(ui.checkDone, { n: String(n), total: String(checks.length) });
+    $('checkMsg').className = 'msg ' + (n === checks.length ? 'ok' : '');
+  }
+  function applyLanguage(p) {
+    pack = p;
+    var ui = p.ui;
+    document.documentElement.lang = p.meta.code;
+    document.documentElement.dir = p.meta.dir;
+    document.title = ui.title + ' — ' + ui.subtitle;
+    $('appTitle').textContent = ui.title;
+    $('appSubtitle').textContent = ui.subtitle;
+    $('tagline').textContent = ui.tagline;
+    $('honest').textContent = ui.honest;
+    $('examplesTitle').textContent = ui.examplesTitle;
+    $('examplesNote').textContent = ui.examplesNote;
+    $('formTitle').textContent = ui.formTitle;
+    $('lName').textContent = ui.fName; $('fName').placeholder = ui.fNamePh;
+    $('lTagline').textContent = ui.fTagline; $('fTagline').placeholder = ui.fTaglinePh;
+    $('lAudience').textContent = ui.fAudience; $('fAudience').placeholder = ui.fAudiencePh;
+    $('lProblem').textContent = ui.fProblem; $('fProblem').placeholder = ui.fProblemPh;
+    $('lDemo').textContent = ui.fDemo; $('fDemo').placeholder = ui.fDemoPh;
+    $('lRepo').textContent = ui.fRepo; $('fRepo').placeholder = ui.fRepoPh;
+    $('lTopics').textContent = ui.fTopics; $('fTopics').placeholder = ui.fTopicsPh;
+    $('lLicense').textContent = ui.fLicense;
+    $('lRun').textContent = ui.fRun; $('fRun').placeholder = ui.fRunPh;
+    $('lLimits').textContent = ui.fLimits; $('fLimits').placeholder = ui.fLimitsPh;
+    $('makeBtn').textContent = ui.makeBtn;
+    $('exportBtn').textContent = ui.exportBtn;
+    $('importBtn').textContent = ui.importBtn;
+    $('outTitle').textContent = ui.outTitle;
+    $('titlesTitle').textContent = ui.titlesTitle;
+    $('aboutTitle').textContent = ui.aboutTitle;
+    $('topicsTitle').textContent = ui.topicsTitle;
+    $('readmeTitle').textContent = ui.readmeTitle;
+    $('shareTitle').textContent = ui.shareTitle;
+    $('shareShort').textContent = ui.shareShort;
+    $('shareFriend').textContent = ui.shareFriend;
+    $('shareCommunity').textContent = ui.shareCommunity;
+    $('dlReadme').textContent = ui.dlReadme;
+    $('dlKit').textContent = ui.dlKit;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+      b.textContent = ui.copyBtn;
+    });
+    $('checkTitle').textContent = ui.checkTitle;
+    $('checkNote').textContent = ui.checkNote;
+    $('safetySpam').textContent = p.safety.spam;
+    $('safetySecrets').textContent = p.safety.secrets;
+    $('privacyTitle').textContent = ui.privacyTitle;
+    $('privacy').textContent = ui.privacy;
+    $('langTitle').textContent = ui.langTitle;
+    $('langNote').textContent = ui.langNote;
+    $('safetyReviewNote').textContent = p.safety.reviewNote;
+    $('dlFa').textContent = ui.dlFa; $('dlEn').textContent = ui.dlEn;
+    $('dlTemplate').textContent = ui.dlTemplate;
+    $('packExport').textContent = ui.exportPack;
+    $('packImportBtn').textContent = ui.importPack;
+    $('footer').textContent = ui.footer;
+    $('langFa').className = p.meta.code === 'fa' ? 'on' : '';
+    $('langEn').className = p.meta.code === 'en' ? 'on' : '';
+    $('examples').innerHTML = p.examples.map(function (e, i) {
+      return '<div class="card ex"><div class="icon">' + esc(e.icon) + '</div><div>' +
+        '<h3>' + esc(e.name) + '</h3><p>' + esc(e.tagline) + '</p>' +
+        '<p class="mut">' + esc(e.repo) + '</p>' +
+        '<button class="ghost" data-ex="' + i + '" type="button">' + esc(ui.loadExample) + '</button>' +
+        '</div></div>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ex]'), function (b) {
+      b.addEventListener('click', function () {
+        fillForm(pack.examples[Number(b.getAttribute('data-ex'))]);
+        $('formMsg').textContent = '';
+        renderResult(readForm());
+      });
+    });
+    renderChecklist();
+    if (current && !$('result').hidden) {
+      var keep = current;
+      renderResult(keep);
+      window.scrollTo(0, 0);
+    }
+  }
+  $('langFa').addEventListener('click', function () { applyLanguage(PACKS.fa); });
+  $('langEn').addEventListener('click', function () { applyLanguage(PACKS.en); });
+  $('makeBtn').addEventListener('click', function () {
+    var p = readForm();
+    if (!p.name || !p.tagline) {
+      $('formMsg').textContent = pack.ui.emptyWarn;
+      $('formMsg').className = 'msg bad';
+      return;
+    }
+    $('formMsg').textContent = '';
+    renderResult(p);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var text = $(b.getAttribute('data-copy')).textContent;
+      var done = function () { $('shareMsg').textContent = pack.ui.copied; $('shareMsg').className = 'msg ok'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else { done(); }
+    });
+  });
+  $('dlReadme').addEventListener('click', function () {
+    if (current) downloadText('README.md', G.readmeMarkdown(current, pack.ui));
+  });
+  $('dlKit').addEventListener('click', function () {
+    if (current) downloadText('my-first-star-kit.md', G.introductionKit(current, pack.ui));
+  });
+  $('exportBtn').addEventListener('click', function () {
+    downloadJson('my-first-star-project.json', readForm());
+  });
+  $('importBtn').addEventListener('click', function () { $('projectFile').click(); });
+  $('projectFile').addEventListener('change', function () {
+    var f = $('projectFile').files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      var v;
+      try { v = T.validateProject(JSON.parse(txt)); } catch (err) { v = { ok: false }; }
+      if (!v.ok) { $('formMsg').textContent = pack.ui.importBad; $('formMsg').className = 'msg bad'; return; }
+      fillForm(v.project);
+      $('formMsg').textContent = pack.ui.imported; $('formMsg').className = 'msg ok';
+      renderResult(readForm());
+    });
+  });
+  $('dlFa').addEventListener('click', function () { downloadJson('fa.json', PACKS.fa); });
+  $('dlEn').addEventListener('click', function () { downloadJson('en.json', PACKS.en); });
+  $('dlTemplate').addEventListener('click', function () {
+    downloadJson('template.json', T.blankTemplate(PACKS.en));
+  });
+  $('packExport').addEventListener('click', function () {
+    downloadJson(pack.meta.code + '.json', pack);
+  });
+  $('packImportBtn').addEventListener('click', function () { $('packFile').click(); });
+  $('packFile').addEventListener('change', function () {
+    var f = $('packFile').files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      var parsed;
+      try { parsed = JSON.parse(txt); } catch (err) {
+        $('packMsg').textContent = pack.ui.packBad + 'JSON'; $('packMsg').className = 'msg bad'; return;
+      }
+      var v = T.validatePack(parsed, PACKS.en);
+      if (!v.ok) {
+        $('packMsg').textContent = pack.ui.packBad + v.errors.join('; ');
+        $('packMsg').className = 'msg bad'; return;
+      }
+      var merged = T.mergePack(v.pack, PACKS.en);
+      applyLanguage(merged);
+      $('packMsg').textContent = merged.ui.packOk +
+        (v.missing.length ? ' — ' + merged.ui.packMissing + v.missing.slice(0, 6).join(', ') : '');
+      $('packMsg').className = 'msg ok';
+    });
+  });
+  applyLanguage(PACKS.fa);
+})();
+</script>
+</body>
+</html>
